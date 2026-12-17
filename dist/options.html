@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <title>解放 · 申请资料管理</title>
+  <title data-i18n="optionsTitle">解放 · 申请资料管理</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="src/ui/design-tokens.css" />
   <link rel="stylesheet" href="src/ui/options.css" />
@@ -10,33 +10,34 @@
 <body>
 
 <header class="topbar">
-  <div class="product-heading"><span class="brand-mark" aria-label="解放">解</span><h1>我的申请资料</h1></div>
-  <div class="topbar-coverage" title="仅表示申请资料字段的填写覆盖情况，不代表任何学校报名要求。"><span id="header-coverage">—</span><span>资料覆盖度</span></div>
+  <div class="product-heading"><span class="brand-mark" aria-label="解放">解</span><h1 data-i18n="myProfileHeading">我的申请资料</h1></div>
+  <div class="topbar-coverage" title="仅表示申请资料字段的填写覆盖情况，不代表任何学校报名要求。"><span id="header-coverage">—</span><span data-i18n="coverageLabel">资料覆盖度</span></div>
   <div class="topbar-btns">
-    <span id="save-state" class="save-state" role="status" aria-live="polite" data-state="loading">正在加载…</span>
-    <button class="btn" id="btn-import" type="button"><span data-icon="upload"></span><span>导入</span></button>
-    <div class="export-menu-wrap"><button class="btn" id="btn-export-menu" type="button" aria-expanded="false" aria-controls="export-menu" aria-haspopup="menu"><span data-icon="download"></span><span>导出</span><span data-icon="chevron-down"></span></button>
-      <div id="export-menu" class="menu" role="menu" hidden><button class="btn btn-export" id="btn-export" role="menuitem" type="button">导出 JSON</button><button class="btn btn-export" id="btn-export-md" role="menuitem" type="button">导出 Markdown</button></div>
+    <button class="btn" id="btn-locale" type="button" aria-label="Switch language / 切换语言">EN</button>
+    <span id="save-state" class="save-state" role="status" aria-live="polite" data-state="loading" data-i18n="loading">正在加载…</span>
+    <button class="btn" id="btn-import" type="button"><span data-icon="upload"></span><span data-i18n="import">导入</span></button>
+    <div class="export-menu-wrap"><button class="btn" id="btn-export-menu" type="button" aria-expanded="false" aria-controls="export-menu" aria-haspopup="menu"><span data-icon="download"></span><span data-i18n="export">导出</span><span data-icon="chevron-down"></span></button>
+      <div id="export-menu" class="menu" role="menu" hidden><button class="btn btn-export" id="btn-export" role="menuitem" type="button" data-i18n="exportJson">导出 JSON</button><button class="btn btn-export" id="btn-export-md" role="menuitem" type="button" data-i18n="exportMarkdown">导出 Markdown</button></div>
     </div>
-    <button class="btn btn-save" id="btn-save" type="button"><span data-icon="save"></span><span>保存资料</span></button>
+    <button class="btn btn-save" id="btn-save" type="button"><span data-icon="save"></span><span data-i18n="saveProfile">保存资料</span></button>
   </div>
 </header>
-<div class="workspace-tools"><label for="section-selector">当前模块</label><select id="section-selector" aria-label="选择申请资料模块"></select><button id="btn-inspector" class="btn" type="button" aria-expanded="false" aria-controls="profile-inspector"><span data-icon="list"></span>资料检查器</button></div>
+<div class="workspace-tools"><label for="section-selector" data-i18n="currentModule">当前模块</label><select id="section-selector" data-i18n-aria="selectModule" aria-label="选择申请资料模块"></select><button id="btn-inspector" class="btn" type="button" aria-expanded="false" aria-controls="profile-inspector"><span data-icon="list"></span><span data-i18n="inspector">资料检查器</span></button></div>
 
 <div class="page-wrap">
 <div class="layout">
 
   <!-- 左侧导航 -->
   <nav class="sidenav">
-    <div class="sidenav-hd"><h2>内容导航</h2><div class="sidenav-total" id="nav-total">正在读取资料…</div></div>
-    <details class="nav-group" open><summary>个人<span data-icon="chevron-down"></span></summary>
-      <a href="#sec-personal" class="active" aria-current="location"><span data-icon="user"></span><span>个人信息</span><span class="nav-count" id="cnt-personal">—</span></a>
-      <a href="#sec-intention"><span data-icon="target"></span><span>求职意向</span><span class="nav-count" id="cnt-intention">—</span></a>
-      <a href="#sec-family"><span data-icon="users"></span><span>家庭信息</span><span class="nav-count" id="cnt-family">—</span></a>
+    <div class="sidenav-hd"><h2 data-i18n="contents">内容导航</h2><div class="sidenav-total" id="nav-total" data-i18n="readingData">正在读取资料…</div></div>
+    <details class="nav-group" open><summary><span data-i18n="navPersonal">个人</span><span data-icon="chevron-down"></span></summary>
+      <a href="#sec-personal" class="active" aria-current="location"><span data-icon="user"></span><span data-i18n="personalInfo">个人信息</span><span class="nav-count" id="cnt-personal">—</span></a>
+      <a href="#sec-intention"><span data-icon="target"></span><span data-i18n="intention">求职意向</span><span class="nav-count" id="cnt-intention">—</span></a>
+      <a href="#sec-family"><span data-icon="users"></span><span data-i18n="familyInfo">家庭信息</span><span class="nav-count" id="cnt-family">—</span></a>
     </details>
-    <details class="nav-group" open><summary>教育<span data-icon="chevron-down"></span></summary>
-      <a href="#sec-education"><span data-icon="graduation"></span><span>教育背景</span><span class="nav-count" id="cnt-education">—</span></a>
-      <a href="#sec-languages"><span data-icon="globe"></span><span>外语能力</span><span class="nav-count" id="cnt-languages">—</span></a>
+    <details class="nav-group" open><summary><span data-i18n="navEducation">教育</span><span data-icon="chevron-down"></span></summary>
+      <a href="#sec-education"><span data-icon="graduation"></span><span data-i18n="educationBackground">教育背景</span><span class="nav-count" id="cnt-education">—</span></a>
+      <a href="#sec-languages"><span data-icon="globe"></span><span data-i18n="languageSkills">外语能力</span><span class="nav-count" id="cnt-languages">—</span></a>
     </details>
     <details class="nav-group" open><summary>经历<span data-icon="chevron-down"></span></summary>
       <a href="#sec-internship"><span data-icon="briefcase"></span><span>学习和工作经历</span><span class="nav-count" id="cnt-internship">—</span></a>
@@ -507,6 +508,7 @@
 <input type="file" id="importFile" accept=".json,.md,.txt,.docx,.pdf"/>
 
 <script src="src/mappings/file-field-aliases.js"></script>
+<script src="src/i18n/i18n.js"></script>
 <script src="src/storage/indexeddb.js"></script>
 <script src="src/storage/material-library.js"></script>
 <script src="src/storage/resume-store.js"></script>

@@ -24,6 +24,9 @@ const requiredPaths = [
   'options.js',
   'popup.html',
   'popup.js',
+  'src/i18n/i18n.js',
+  '_locales/en/messages.json',
+  '_locales/zh_CN/messages.json',
   'src/ui/design-system.js',
   'src/ui/design-tokens.css',
   'src/ui/profile-coverage.js',
@@ -90,6 +93,7 @@ const requiredPaths = [
 
 const optionalPaths = [
   'README.md',
+  'README.en.md',
   'resume-data.example.json',
   'src',
   'samples',

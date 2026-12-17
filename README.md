@@ -1,5 +1,7 @@
 # 解放 Liberation
 
+中文 · [English](README.en.md)
+
 [![License: MIT](https://img.shields.io/github/license/qyx0509-sys/Liberation)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/qyx0509-sys/Liberation)](https://github.com/qyx0509-sys/Liberation/releases)
 [![GitHub Stars](https://img.shields.io/github/stars/qyx0509-sys/Liberation?style=social)](https://github.com/qyx0509-sys/Liberation/stargazers)
@@ -10,6 +12,7 @@ pre-admission (预推免) application forms from a single Resume JSON stored on 
 own device. It matches fields, dropdowns, dates, repeated entries and local
 document uploads by semantics, leaves anything uncertain for you to confirm, and
 **never auto-submits** — final submission is always done by you, by hand.
+Since v3.1.0 it also fills English application forms (English UI, section and field semantics) — see [README.en.md](README.en.md).
 No account, no telemetry, no external API calls in local mode: your personal
 data and documents never leave your browser.
 

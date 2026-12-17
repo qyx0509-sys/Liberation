@@ -1,0 +1,111 @@
+{
+    "application": {
+        "disciplinaryHistory": "",
+        "notes": "",
+        "personalStatement": ""
+    },
+    "awards": [
+        {
+            "attachments": [],
+            "category": "",
+            "content": "National Undergraduate Innovation Competition Award",
+            "date": "2025-07",
+            "level": "National",
+            "location": "Example City",
+            "name": "National Undergraduate Innovation Competition Award",
+            "organizer": "Example Competition Committee",
+            "rank": ""
+        }
+    ],
+    "basic": {
+        "birthday": "",
+        "firstName": "Jane",
+        "gender": "Female",
+        "lastName": "Doe",
+        "marital": "",
+        "middleName": "",
+        "name": "Jane Doe",
+        "namePinyin": "JANE DOE",
+        "nationality": "Exampleland"
+    },
+    "certificates": [],
+    "contact": {
+        "address": "",
+        "country": "Exampleland",
+        "currentCity": "Example City",
+        "email": "",
+        "emergencyName": "",
+        "emergencyPhone": "",
+        "github": "https://github.com/example",
+        "linkedin": "https://www.linkedin.com/in/example",
+        "phone": "",
+        "postcode": "",
+        "state": "",
+        "website": "https://example.com"
+    },
+    "education": [
+        {
+            "college": "College of Engineering",
+            "degree": "Bachelor",
+            "educationLevel": "Undergraduate",
+            "endDate": "2026-06",
+            "enrollmentDate": "2022-09",
+            "gpa": "",
+            "graduationDate": "2026-06",
+            "major": "Materials Science and Engineering",
+            "rank": "",
+            "school": "Example University",
+            "startDate": "2022-09",
+            "studentId": ""
+        }
+    ],
+    "family": [],
+    "files": {
+        "language_certificate": "",
+        "photo": "",
+        "resume": "",
+        "transcript": ""
+    },
+    "internships": [
+        {
+            "attachments": [],
+            "company": "Example Company",
+            "description": "Fictional sample description.",
+            "endDate": "2025-09",
+            "location": "Example City",
+            "position": "Engineering Intern",
+            "startDate": "2025-07"
+        }
+    ],
+    "language": [
+        {
+            "certificate": "IELTS",
+            "examDate": "",
+            "language": "English",
+            "score": ""
+        }
+    ],
+    "papers": [],
+    "patents": [],
+    "practice": [],
+    "profileName": "Sample profile (English)",
+    "projects": [],
+    "research": [
+        {
+            "attachments": [],
+            "description": "Fictional sample description; does not correspond to any real person.",
+            "endDate": "2025-06",
+            "name": "Sample Research Training Project",
+            "organization": "Example Laboratory",
+            "role": "Member",
+            "startDate": "2024-09"
+        }
+    ],
+    "skills": {
+        "computer": "",
+        "interests": "",
+        "tech": "Python, JavaScript",
+        "workplace": ""
+    },
+    "student_work": []
+}

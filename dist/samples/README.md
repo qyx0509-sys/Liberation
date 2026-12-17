@@ -5,6 +5,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | [`sample-unified-resume.json`](sample-unified-resume.json) | 推荐入口：统一 Resume JSON，包含基本、联系、教育、奖励、科研、语言和文件引用结构 |
+| [`sample-resume-en.json`](sample-resume-en.json) | English profile sample for international university/job application forms (first/last name, LinkedIn, GitHub…) |
 | [`sample-awards.json`](sample-awards.json) | 只测试独立顶层 `awards` 数组和奖励批量导入 |
 | [`sample-resume.json`](sample-resume.json) | 旧 JobFill 完整资料兼容与迁移测试 |
 | [`sample-resume.md`](sample-resume.md) | 本地文本规则解析测试；解析不足会停止，不会回退外部 AI |

@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "解放 — 高校申请本地填表"
+  },
+  "appDescription": {
+    "message": "本地扫描申请栏目，按统一 Resume JSON 填表并安全匹配本机材料，永不自动提交"
+  },
+  "actionTitle": {
+    "message": "解放 · 在当前页面打开本地填表工具"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Liberation — Local Application Form Filler"
+  },
+  "appDescription": {
+    "message": "Locally scans application forms and fills them from a unified Resume JSON, matching local documents safely. Never auto-submits."
+  },
+  "actionTitle": {
+    "message": "Liberation · Open the local form filler on this page"
+  }
+}

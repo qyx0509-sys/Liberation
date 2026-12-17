@@ -2,6 +2,16 @@
 
 本项目基于 [JobFill](https://github.com/zhuanglaihong/JobFill) 二次开发，保留原作者信息与 MIT 许可证。
 
+## [3.1.0] - 2026-12-18（国际化第一阶段）
+
+### Added
+- 英文界面 i18n：popup 与资料管理页静态文案中英双语（`src/i18n/i18n.js`），默认跟随浏览器语言，页眉 EN/中文 按钮可手动切换并记住选择；manifest 接入 `_locales`（en / zh_CN），扩展名称与描述随浏览器语言显示。
+- 英文字段语义匹配：字段词典新增英文同义词与新字段（first/middle/last name、LinkedIn、GitHub、个人网站、city/state/country、field of study、graduation date、statement of purpose 等），栏目词典新增英文栏目名（Education、Work Experience、Awards and Honors、Publications…），可填写英文大学/奖学金/求职申请表。
+- 英文示例资料 `samples/sample-resume-en.json` 与完整英文说明 `README.en.md`，中文 README 顶部加语言切换链接。
+
+### Notes
+- 不改变现有中文保研填表行为；本地优先、永不自动提交的安全边界不变。动态状态文案（popup/options 脚本内字符串）与悬浮面板的英文覆盖留待下一阶段。
+
 ## [3.0.4] - Unreleased（维护版草稿，待发布确认）
 
 ### Changed

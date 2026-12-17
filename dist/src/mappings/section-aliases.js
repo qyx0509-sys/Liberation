@@ -13,9 +13,11 @@
   const SECTION_ALIASES = Object.freeze({
     basic: Object.freeze([
       '基本信息', '个人信息', '基本资料', '个人资料', '个人基本信息', '申请人信息', '学生基本信息',
+      'personal information', 'personal details', 'basic information', 'applicant information', 'about you',
     ]),
     contact: Object.freeze([
       '联系方式', '联系信息', '通讯信息', '通讯方式', '联系资料',
+      'contact information', 'contact details', 'contact',
     ]),
     family: Object.freeze([
       '家庭信息', '家庭成员', '家庭情况', '家庭主要成员', '主要家庭成员',
@@ -23,41 +25,53 @@
     ]),
     education: Object.freeze([
       '教育经历', '教育背景', '学习经历', '学历信息', '学习信息', '本科信息', '院校经历',
+      'education', 'educational background', 'academic background', 'education history', 'academic history',
       '在校学习信息', '本科阶段学习信息',
     ]),
     awards: Object.freeze([
       '奖励或处分', '奖励与处分', '获奖情况', '奖励情况', '荣誉奖励', '奖惩情况', '荣誉称号',
       '奖励与荣誉', '获奖经历', '获奖荣誉',
+      'awards', 'honors', 'honours', 'awards and honors', 'scholarships',
     ]),
     research: Object.freeze([
       '科研经历', '科研情况', '科研项目', '科研成果', '学术成果', '学术科研', '科研工作',
+      'research experience', 'research', 'academic research',
     ]),
     projects: Object.freeze([
       '项目经历', '项目经验', '创新项目', '创新创业项目', '竞赛项目',
+      'projects', 'project experience', 'selected projects',
     ]),
     papers: Object.freeze([
       '论文成果', '论文情况', '发表论文', '学术论文', '论文著作', '代表性论文',
+      'publications', 'papers', 'selected publications',
     ]),
     patents: Object.freeze([
       '专利', '专利成果', '知识产权', '发明专利', '授权专利',
+      'patents', 'intellectual property',
     ]),
     practice: Object.freeze([
       '社会实践', '实践经历', '社会活动', '志愿服务', '志愿经历',
+      'volunteering', 'volunteer experience', 'community service', 'extracurricular activities',
     ]),
     internship: Object.freeze([
       '实习经历', '工作实习', '实践实习', '实习情况', '工作经历', '工作和实习经历', '学习和工作经历',
+      'work experience', 'employment history', 'professional experience', 'internships', 'internship experience', 'experience',
     ]),
     student_work: Object.freeze([
       '学生工作', '学生干部', '任职经历', '校园经历', '校内任职', '社团经历',
+      'leadership', 'campus involvement', 'student activities', 'leadership experience',
     ]),
     certificates: Object.freeze([
       '资格证书', '技能证书', '证书情况', '资质证书', '证书与资格',
+      'certifications', 'certificates', 'licenses and certifications', 'credentials',
     ]),
     language: Object.freeze([
       '语言能力', '外语能力', '英语水平', '外语水平', '语言水平', '英语能力',
+      'languages', 'language skills', 'language proficiency',
     ]),
     skills: Object.freeze([
       '专业技能', '个人技能', '技能特长', '计算机水平', '计算机能力', '其他技能',
+      'skills', 'technical skills', 'core competencies',
     ]),
   });
 

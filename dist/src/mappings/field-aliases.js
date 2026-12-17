@@ -61,17 +61,20 @@
 
   const FIELD_DEFINITIONS = Object.freeze([
     // 基本信息
-    field('basic.name', ['姓名', '本人姓名', '学生姓名', '申请人姓名', '真实姓名', 'name', 'fullname']),
+    field('basic.name', ['姓名', '本人姓名', '学生姓名', '申请人姓名', '真实姓名', 'name', 'fullname', 'legalname', 'applicantname', 'studentname']),
+    field('basic.firstName', ['名', '名字', 'firstname', 'givenname', 'forename']),
+    field('basic.middleName', ['中间名', 'middlename', 'middleinitial']),
+    field('basic.lastName', ['姓', '姓氏', 'lastname', 'surname', 'familyname']),
     field('basic.namePinyin', ['姓名拼音', '姓名全拼', '名字拼音', '拼音姓名', 'namepinyin', 'pinyinname']),
     field('basic.gender', ['性别', '本人性别', 'gender', 'sex'], 'choice'),
-    field('basic.birthday', ['出生日期', '出生年月日', '出生年月', '生日', 'birthdate', 'birthday'], 'date'),
+    field('basic.birthday', ['出生日期', '出生年月日', '出生年月', '生日', 'birthdate', 'birthday', 'dateofbirth', 'dob'], 'date'),
     field('basic.age', ['年龄', '周岁', 'age'], 'number'),
     field('basic.idType', ['证件类型', '身份证件类型', '证件类别', 'idtype'], 'choice'),
-    field('basic.idNumber', ['证件号码', '身份证号', '身份证号码', '居民身份证号码', 'idnumber', 'idcard']),
+    field('basic.idNumber', ['证件号码', '身份证号', '身份证号码', '居民身份证号码', 'idnumber', 'idcard', 'passportnumber', 'nationalid', 'identitynumber']),
     field('basic.political', ['政治面貌', '政治身份', '党派', 'politicalstatus'], 'choice'),
     field('basic.healthStatus', ['健康状况', '身体健康状况', '健康情况', '身体状况', '健康状态', 'healthstatus', 'physicalhealthstatus', 'healthcondition'], 'choice'),
     field('basic.ethnicity', ['民族', '民族名称', 'ethnicity', 'nation'], 'choice'),
-    field('basic.nationality', ['国籍', '国家或地区', 'nationality', 'country'], 'choice'),
+    field('basic.nationality', ['国籍', '国家或地区', 'nationality', 'citizenship', 'countryofcitizenship'], 'choice'),
     // Region controls and free-form street addresses are different semantics.
     // Keep basic.hometown as the legacy catch-all path, but route the explicit
     // hierarchical labels below to dedicated canonical fields.
@@ -81,26 +84,31 @@
     field('basic.hometown', ['籍贯', '生源地', '户籍所在地', 'hometown']),
     field('basic.hometownProvince', ['籍贯省份', '生源省份', '户籍省份']),
     field('basic.hometownCity', ['籍贯城市', '生源城市', '户籍城市']),
-    field('basic.marital', ['婚姻状况', '婚否', 'maritalstatus'], 'choice'),
+    field('basic.marital', ['婚姻状况', '婚否', 'maritalstatus', 'marital'], 'choice'),
     field('basic.militaryStatus', ['现役军人码', '是否现役军人', '现役军人', '军人状态', '军人类别', 'militarystatus'], 'choice'),
     field('basic.householdAddress', ['户口所在地详细地址', '户籍所在地详细地址', '户口详细地址', '户籍详细地址', 'householdaddress', 'registeredaddress']),
     field('basic.height', ['身高', '身高cm', 'height'], 'number'),
 
     // 联系方式
-    field('contact.phone', ['手机号', '手机号码', '联系电话', '联系电话手机', '移动电话', '手机', 'mobile', 'phone', 'tel']),
+    field('contact.phone', ['手机号', '手机号码', '联系电话', '联系电话手机', '移动电话', '手机', 'mobile', 'phone', 'tel', 'phonenumber', 'mobilenumber', 'cellphone', 'contactnumber', 'telephone']),
     field('contact.landline', ['固定电话', '住宅电话', '座机', '座机号码', 'landline', 'fixedphone']),
-    field('contact.email', ['邮箱', '电子邮箱', '电子信箱', '电子信箱地址', '考生电子邮箱', '电子邮件', '邮件地址', 'email', 'e-mail']),
-    field('contact.address', ['通讯地址', '通信地址', '联系地址', '现居地址', '详细地址', '邮寄地址', 'address']),
-    field('contact.currentCity', ['现居城市', '现居城市（省/市/区）', '当前城市', '居住城市', 'currentcity']),
-    field('contact.postcode', ['通信地址邮政编码', '通讯地址邮政编码', '通信地址邮编', '通讯地址邮编', '邮政编码', '邮编', 'postcode', 'zipcode']),
+    field('contact.email', ['邮箱', '电子邮箱', '电子信箱', '电子信箱地址', '考生电子邮箱', '电子邮件', '邮件地址', 'email', 'e-mail', 'emailaddress', 'mailingemail']),
+    field('contact.address', ['通讯地址', '通信地址', '联系地址', '现居地址', '详细地址', '邮寄地址', 'address', 'mailingaddress', 'streetaddress', 'homeaddress', 'currentaddress', 'residentialaddress', 'addressline1']),
+    field('contact.currentCity', ['现居城市', '现居城市（省/市/区）', '当前城市', '居住城市', 'currentcity', 'city', 'cityofresidence']),
+    field('contact.postcode', ['通信地址邮政编码', '通讯地址邮政编码', '通信地址邮编', '通讯地址邮编', '邮政编码', '邮编', 'postcode', 'zipcode', 'postalcode', 'zip']),
     field('contact.archiveOrganization', ['档案所在单位', '人事档案所在单位', '档案保管单位', 'archiveorganization', 'archiveunit']),
     field('contact.archiveRegion', ['档案所在地', '档案所在地区', '人事档案所在地', '档案区域', 'archiveregion']),
     field('contact.archiveAddress', ['档案所在单位地址', '人事档案所在单位地址', '档案保管单位地址', 'archiveaddress']),
     field('contact.archivePostcode', ['档案所在单位邮政编码', '档案所在单位邮编', '档案保管单位邮编', 'archivepostcode']),
+    field('contact.state', ['州', '省州', 'state', 'province', 'stateprovince']),
+    field('contact.country', ['所在国家', '居住国家', 'country', 'countryofresidence']),
+    field('contact.linkedin', ['领英', 'linkedin', 'linkedinprofile', 'linkedinurl']),
+    field('contact.github', ['github', 'githubprofile', 'githuburl', 'githubusername']),
+    field('contact.website', ['个人网站', '个人主页', 'website', 'personalwebsite', 'portfolio', 'portfoliourl', 'homepage']),
     field('contact.wechat', ['微信', '微信号', 'wechat', 'weixin']),
     field('contact.qq', ['QQ', 'QQ号', '腾讯QQ']),
-    field('contact.emergencyName', ['紧急联系人', '紧急联系人姓名']),
-    field('contact.emergencyPhone', ['紧急联系电话', '紧急联系人电话', '紧急联系人手机']),
+    field('contact.emergencyName', ['紧急联系人', '紧急联系人姓名', 'emergencycontact', 'emergencycontactname']),
+    field('contact.emergencyPhone', ['紧急联系电话', '紧急联系人电话', '紧急联系人手机', 'emergencycontactphone', 'emergencyphone']),
 
     // 家庭成员
     field('family[].name', ['家庭主要成员姓名', '主要社会关系姓名', '家庭成员姓名', '成员姓名', '姓名', '家长姓名']),
@@ -115,13 +123,13 @@
 
     // 教育经历
     field('education[].schoolCode', ['所在学校代码', '学校代码', '院校代码', '毕业院校代码', 'schoolcode']),
-    field('education[].school', ['所在学校', '所在学校名称', '学校', '学校名称', '毕业院校', '就读院校', '本科院校', '本科学校', '院校名称', 'university', 'school']),
-    field('education[].college', ['所在院系', '所在学院', '学院', '院系', '院系名称', '院系所', 'department', 'faculty']),
-    field('education[].major', ['所在专业', '专业', '专业名称', '所学专业', '本科专业', 'major']),
-    field('education[].degree', ['学位', '获得学位', '学位类型', 'degree'], 'choice'),
-    field('education[].educationLevel', ['学历', '学历层次', '教育层次', '最高学历', 'educationlevel'], 'choice'),
-    field('education[].enrollmentDate', ['入学年月', '入学时间', '入学日期', '入校时间', '入校年月'], 'date'),
-    field('education[].graduationDate', ['预计毕业年月', '预计毕业时间', '毕业年月', '毕业时间', '毕业日期'], 'date'),
+    field('education[].school', ['所在学校', '所在学校名称', '学校', '学校名称', '毕业院校', '就读院校', '本科院校', '本科学校', '院校名称', 'university', 'school', 'schoolname', 'universityname', 'institution', 'collegeuniversity', 'nameofschool', 'nameofuniversity']),
+    field('education[].college', ['所在院系', '所在学院', '学院', '院系', '院系名称', '院系所', 'department', 'faculty', 'college', 'schoolcollege']),
+    field('education[].major', ['所在专业', '专业', '专业名称', '所学专业', '本科专业', 'major', 'fieldofstudy', 'program', 'programme', 'courseofstudy', 'concentration']),
+    field('education[].degree', ['学位', '获得学位', '学位类型', 'degree', 'degreetype', 'degreeearned', 'qualification'], 'choice'),
+    field('education[].educationLevel', ['学历', '学历层次', '教育层次', '最高学历', 'educationlevel', 'levelofeducation', 'highestlevelofeducation', 'educationallevel'], 'choice'),
+    field('education[].enrollmentDate', ['入学年月', '入学时间', '入学日期', '入校时间', '入校年月', 'startdate', 'enrollmentdate', 'admissiondate'], 'date'),
+    field('education[].graduationDate', ['预计毕业年月', '预计毕业时间', '毕业年月', '毕业时间', '毕业日期', 'graduationdate', 'expectedgraduation', 'expectedgraduationdate', 'graduationyear'], 'date'),
     field('education[].studyDuration', ['本科学制', '学制', '本科就读年限', '学制年限'], 'choice'),
     field('education[].cet4Score', ['大学英语四级成绩', '英语四级成绩', '四级成绩', 'CET4', 'CET-4']),
     field('education[].cet6Score', ['大学英语六级成绩', '英语六级成绩', '六级成绩', 'CET6', 'CET-6']),
@@ -131,20 +139,20 @@
     // 旧 JobFill 路径继续保留；明确的入学/毕业标签优先映射到上面的 canonical 字段。
     field('education[].startDate', ['开始时间', '起始年月', '就读开始时间'], 'date'),
     field('education[].endDate', ['结束时间', '就读结束时间'], 'date'),
-    field('education[].gpa', ['成绩绩点', '总绩点', '本科 GPA', '本科GPA', 'GPA', '本科绩点', '平均绩点', '绩点', '平均学分绩点']),
+    field('education[].gpa', ['成绩绩点', '总绩点', '本科 GPA', '本科GPA', 'GPA', '本科绩点', '平均绩点', '绩点', '平均学分绩点', 'cumulativegpa', 'overallgpa', 'gradepointaverage']),
     field('education[].gpaScale', ['绩点满分', '满绩点', 'GPA满分', '绩点总分', '绩点满分值']),
     field('education[].percentageScore', ['百分制成绩', '百分制分数', '换算百分制成绩', '平均成绩', '平均分']),
     field('education[].majorRank', ['总评成绩在所学专业同年级的排名（整数）', '总评成绩在所学专业同年级的排名', '申请人专业排名', '专业成绩排名', '专业排名', '专业名次', '年级排名']),
     field('education[].majorRankTotal', ['申请人所在专业总人数', '所在专业同年级人数', '专业同年级人数', '专业排名总人数', '专业总人数', '排名总人数', '专业人数', '年级人数']),
     field('education[].rank', ['成绩排名', '班级排名', '综合排名', '排名']),
-    field('education[].studentId', ['在校生注册学号', '注册学号', '学籍号', '学号', '本科生学号', 'studentid']),
+    field('education[].studentId', ['在校生注册学号', '注册学号', '学籍号', '学号', '本科生学号', 'studentid', 'studentnumber']),
     field('education[].mode', ['学习形式', '培养方式', '学习方式'], 'choice'),
     field('education[].advisor', ['导师', '指导教师', '指导老师', 'advisor', 'supervisor']),
-    field('education[].researchDirection', ['研究方向', '专业方向', '研究领域']),
+    field('education[].researchDirection', ['研究方向', '专业方向', '研究领域', 'researcharea', 'researchinterest', 'researchinterests']),
     field('education[].thesis', ['毕业论文题目', '本科论文题目', '学位论文题目']),
 
     // 奖励与处分；兼容层会把旧 content/time 映射到 name/date。
-    field('awards[].name', ['获奖名称', '奖励名称', '奖项名称', '荣誉名称', '奖励内容', '获奖内容', '内容']),
+    field('awards[].name', ['获奖名称', '奖励名称', '奖项名称', '荣誉名称', '奖励内容', '获奖内容', '内容', 'awardname', 'awardtitle', 'honor', 'honour', 'scholarshipname']),
     field('awards[].date', ['获奖时间', '奖励时间', '获奖日期', '奖励日期', '时间', '日期'], 'date'),
     field('awards[].location', ['获奖地点', '奖励地点', '地点']),
     field(
@@ -159,11 +167,11 @@
     field('awards[].participationMode', ['个人/团队', '个人团队', '参赛形式', '参赛方式'], 'choice'),
     field('awards[].individualRank', ['个人排名', '个人名次']),
     field('awards[].teamRank', ['排名（排名/团队人数，单人奖项填写1/1）', '排名(排名/团队人数，单人奖项填写1/1)', '排名/团队人数', '团队排名', '获奖排名', '名次']),
-    field('awards[].organizer', ['主办单位', '颁奖单位', '授予单位', '组织单位']),
+    field('awards[].organizer', ['主办单位', '颁奖单位', '授予单位', '组织单位', 'issuer', 'awardingbody', 'organization']),
     field('awards[].note', ['奖励备注', '获奖说明', '备注'], 'textarea'),
 
     // 科研经历
-    field('research[].name', ['科研项目名称', '科研名称', '课题名称', '项目名称', '研究项目', '名称']),
+    field('research[].name', ['科研项目名称', '科研名称', '课题名称', '项目名称', '研究项目', '名称', 'researchtitle', 'projecttitle']),
     field('research[].organization', ['科研单位', '项目单位', '依托单位', '实验室']),
     field('research[].role', ['科研角色', '承担角色', '项目角色', '本人分工', '担任角色']),
     field('research[].startDate', ['科研开始时间', '项目开始时间', '开始时间'], 'date'),
@@ -175,7 +183,7 @@
     field('research[].contribution', ['主要贡献', '本人主要贡献', '科研主要贡献', '个人贡献', '本人贡献', '承担工作'], 'textarea'),
 
     // 项目经历
-    field('projects[].name', ['项目名称', '项目题目', '创新项目名称', 'projectname']),
+    field('projects[].name', ['项目名称', '项目题目', '创新项目名称', 'projectname', 'projecttitle']),
     field('projects[].role', ['项目角色', '担任角色', '本人分工', '项目职务']),
     field('projects[].startDate', ['项目开始时间', '开始日期', '开始时间'], 'date'),
     field('projects[].endDate', ['项目结束时间', '结束日期', '结束时间'], 'date'),
@@ -184,8 +192,8 @@
     field('projects[].result', ['项目成果', '项目产出', '取得成果'], 'textarea'),
 
     // 论文
-    field('papers[].title', ['论文标题', '论文题目', '文章标题', '论文名称', '成果名称', 'title']),
-    field('papers[].journal', ['期刊', '期刊名称', '会议名称', '发表刊物', '发表刊物或出版社', '出版社', 'journal']),
+    field('papers[].title', ['论文标题', '论文题目', '文章标题', '论文名称', '成果名称', 'title', 'papertitle', 'publicationtitle']),
+    field('papers[].journal', ['期刊', '期刊名称', '会议名称', '发表刊物', '发表刊物或出版社', '出版社', 'journal', 'journalname', 'conference', 'venue', 'publisher']),
     field('papers[].journalType', ['期刊类型', '刊物类型', '发表类型', '收录类型'], 'choice'),
     field('papers[].date', ['发表时间', '发表日期', '论文时间', '出版时间', '时间'], 'date'),
     field('papers[].authorRank', ['作者排名', '本人排名', '作者位次', '署名顺序']),
@@ -212,12 +220,12 @@
     field('practice[].description', ['实践内容', '实践经历', '活动内容', '实践描述', '主要内容'], 'textarea'),
 
     // 实习
-    field('internships[].company', ['学校或工作单位', '学习或工作单位', '学校或单位', '实习单位', '实习公司', '公司名称', '工作单位', '单位名称']),
-    field('internships[].position', ['担任职务', '所任职务', '实习岗位', '实习职位', '职位', '岗位', '职务']),
+    field('internships[].company', ['学校或工作单位', '学习或工作单位', '学校或单位', '实习单位', '实习公司', '公司名称', '工作单位', '单位名称', 'company', 'companyname', 'employer', 'organization', 'organisation']),
+    field('internships[].position', ['担任职务', '所任职务', '实习岗位', '实习职位', '职位', '岗位', '职务', 'position', 'jobtitle', 'role']),
     field('internships[].startDate', ['起始时间', '起止时间开始', '实习开始时间', '入职时间', '开始时间'], 'date'),
     field('internships[].endDate', ['结束时间', '起止时间结束', '实习结束时间', '离职时间'], 'date'),
     field('internships[].location', ['实习地点', '工作地点', '地点']),
-    field('internships[].description', ['实习内容', '工作内容', '岗位职责', '实习描述'], 'textarea'),
+    field('internships[].description', ['实习内容', '工作内容', '岗位职责', '实习描述', 'description', 'responsibilities', 'duties', 'jobdescription'], 'textarea'),
 
     // 学生工作
     field('student_work[].organization', ['学生组织', '组织名称', '社团名称', '部门名称']),
@@ -227,23 +235,23 @@
     field('student_work[].description', ['学生工作内容', '任职经历', '主要工作', '工作描述'], 'textarea'),
 
     // 证书
-    field('certificates[].name', ['证书名称', '资格证书', '技能证书', '证书']),
+    field('certificates[].name', ['证书名称', '资格证书', '技能证书', '证书', 'certificatename', 'certification', 'credential']),
     field('certificates[].number', ['证书编号', '证书号码', '资格证号']),
     field('certificates[].date', ['取得时间', '发证日期', '证书日期'], 'date'),
-    field('certificates[].issuer', ['发证单位', '颁发机构', '认证机构']),
+    field('certificates[].issuer', ['发证单位', '颁发机构', '认证机构', 'issuer', 'issuingorganization', 'awardingbody']),
     field('certificates[].level', ['证书等级', '资格等级', '级别'], 'choice'),
 
     // 外语
     field('language[].language', ['语种', '外语类型', '外语语种', '语言', 'language'], 'choice'),
     field('language[].certificate', ['外语证书', '英语证书', '考试名称', '外语考试', '证书考试']),
-    field('language[].score', ['外语成绩', '英语成绩', '考试分数', '分数', 'score']),
+    field('language[].score', ['外语成绩', '英语成绩', '考试分数', '分数', 'score', 'testscore', 'ielts', 'toefl']),
     field('language[].examDate', ['考试时间', '考试日期', '取得时间'], 'date'),
     field('language[].level', ['外语水平', '语言水平', '熟练程度', '等级'], 'choice'),
     field('language[].listeningSpeaking', ['听说能力', '听力口语', '口语水平'], 'choice'),
     field('language[].readingWriting', ['读写能力', '阅读写作', '写作水平'], 'choice'),
 
     // 技能：保留旧 JobFill 的 skills 对象路径。
-    field('skills.tech', ['专业技能', '技术技能', '计算机技能', '技能特长', '技术栈'], 'textarea'),
+    field('skills.tech', ['专业技能', '技术技能', '计算机技能', '技能特长', '技术栈', 'skills', 'technicalskills', 'skillset', 'technologies'], 'textarea'),
     field('skills.computer', ['计算机水平', '计算机能力', '计算机等级'], 'textarea'),
     field('skills.workplace', ['综合能力', '职场技能', '其他能力'], 'textarea'),
     field('skills.interests', ['兴趣爱好', '个人爱好', '特长爱好'], 'textarea'),
@@ -251,8 +259,8 @@
     // Application-only text is intentionally separate from resume intro/notes.
     // Legal/declaration acknowledgements are deliberately not represented here.
     field('application.disciplinaryHistory', ['作弊处分等情况', '作弊处分等情况200字以内', '作弊或处分情况', '违纪处分情况', '处分情况'], 'textarea'),
-    field('application.personalStatement', ['个人陈述', '个人陈述1000字以内', '申请个人陈述', 'personalstatement'], 'textarea'),
-    field('application.notes', ['备注信息', '备注信息1000字以内', '申请备注', '补充说明'], 'textarea'),
+    field('application.personalStatement', ['个人陈述', '个人陈述1000字以内', '申请个人陈述', 'personalstatement', 'statementofpurpose', 'sop', 'motivationletter', 'coverletter', 'essay'], 'textarea'),
+    field('application.notes', ['备注信息', '备注信息1000字以内', '申请备注', '补充说明', 'additionalinformation', 'additionalcomments', 'notes'], 'textarea'),
   ]);
 
   const FIELD_ALIASES = Object.freeze(Object.fromEntries(
@@ -989,6 +997,9 @@
     );
     basic.idNumber = nonEmpty(basic.idNumber, basic.id_number);
     basic.namePinyin = nonEmpty(basic.namePinyin, nonEmpty(basic.name_pinyin, basic.pinyin));
+    basic.firstName = nonEmpty(basic.firstName, nonEmpty(basic.first_name, basic.given_name));
+    basic.middleName = nonEmpty(basic.middleName, basic.middle_name);
+    basic.lastName = nonEmpty(basic.lastName, nonEmpty(basic.last_name, nonEmpty(basic.surname, basic.family_name)));
     basic.political = nonEmpty(basic.political, basic.political_status);
     basic.healthStatus = firstNonEmpty(basic.healthStatus, basic.health_status,
       basic.physicalHealthStatus, basic.physical_health_status,
@@ -1050,7 +1061,10 @@
         personal.emergency_contact_phone
       ),
     }, sourceContact);
-    contact.currentCity = nonEmpty(contact.currentCity, contact.current_city);
+    contact.currentCity = nonEmpty(contact.currentCity, nonEmpty(contact.current_city, contact.city));
+    contact.linkedin = nonEmpty(contact.linkedin, contact.linkedin_url);
+    contact.github = nonEmpty(contact.github, contact.github_url);
+    contact.website = nonEmpty(contact.website, nonEmpty(contact.personal_website, contact.portfolio));
     contact.phone = nonEmpty(contact.phone, contact.mobile);
     contact.landline = nonEmpty(contact.landline, nonEmpty(contact.fixed_phone, contact.telephone));
     contact.address = nonEmpty(contact.address, nonEmpty(contact.mailing_address, contact.contact_address));
