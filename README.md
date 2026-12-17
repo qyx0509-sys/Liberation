@@ -1,4 +1,17 @@
-# 解放
+# 解放 Liberation
+
+[![License: MIT](https://img.shields.io/github/license/qyx0509-sys/Liberation)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/qyx0509-sys/Liberation)](https://github.com/qyx0509-sys/Liberation/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/qyx0509-sys/Liberation?style=social)](https://github.com/qyx0509-sys/Liberation/stargazers)
+
+**Liberation** is a local-first Chrome/Edge extension that semi-automatically fills
+Chinese university postgraduate-recommendation (保研), summer-camp (夏令营) and
+pre-admission (预推免) application forms from a single Resume JSON stored on your
+own device. It matches fields, dropdowns, dates, repeated entries and local
+document uploads by semantics, leaves anything uncertain for you to confirm, and
+**never auto-submits** — final submission is always done by you, by hand.
+No account, no telemetry, no external API calls in local mode: your personal
+data and documents never leave your browser.
 
 “解放”是一款面向高校保研、夏令营、预推免和研究生申请系统的本地半自动填表扩展。它基于 [JobFill](https://github.com/zhuanglaihong/JobFill) 二次开发，继续保留原作者信息和 MIT 许可证；完整许可内容见 [LICENSE](LICENSE)。
 
@@ -14,13 +27,18 @@
 
 ![网页悬浮助手](docs/images/floating-assistant.png)
 
-## 微信交流群
+## 反馈与交流
 
-欢迎扫码加入“解放插件”微信群，交流使用方法、网站适配和问题反馈。当前二维码有效期至 **2026 年 9 月 18 日**，失效后会在此处更新。
+使用问题、网站适配请求和功能建议，欢迎到 [GitHub Issues](https://github.com/qyx0509-sys/Liberation/issues) 反馈。
+提 Issue 时请附上：学校报名系统名称（可打码域名）、出问题的栏目、扩展版本，以及“诊断当前栏目”导出的诊断 JSON（已脱敏，不含字段值与材料正文）。
+请勿在 Issue 中粘贴身份证号、手机号、家庭资料等敏感信息。
 
-<p align="center">
-  <img src="docs/images/wechat-group-2026-09-18.jpg" alt="解放插件微信群二维码" width="360">
-</p>
+## 适用场景
+
+- 保研夏令营、预推免要投多所学校，每所都要重填一遍基本信息、教育经历、奖励、科研、项目；
+- 报名系统栏目多、重复经历要一条条手动新增，材料（成绩单、证明、证书）要逐个上传；
+- 不想把身份证号、家庭资料、成绩单交给任何在线填表服务，只接受本地处理；
+- 愿意在提交前逐页核对——“解放”负责填，你负责确认和提交。
 
 ## 能做什么
 
@@ -228,6 +246,23 @@ Windows PowerShell 若阻止 `npm.ps1`，请使用上面的 `npm.cmd`。构建�
 - 默认不删除网页已有组，也不会自动处理弹窗验证码、登录过期或最终提交。
 
 完整列表见 [已知限制](docs/KNOWN_LIMITATIONS.md)。
+
+## FAQ
+
+**会不会自动帮我提交？**
+不会。最终提交禁令不可关闭，“下一步/提交申请/确认报名”等按钮永远不会被点击，提交必须由你本人完成。
+
+**我的资料会上传到服务器吗？**
+不会。本地模式不调用外部 API，Resume JSON 与材料保存在浏览器本地存储（chrome.storage.local / IndexedDB），没有统计和遥测。详见 [隐私、权限与安全说明](docs/PRIVACY.md)。
+
+**支持哪些学校系统？**
+通用语义匹配覆盖常见表单结构，不绑定单一学校；定制组件可能需要站点适配。遇到填不了的栏目，用“诊断当前栏目”导出脱敏诊断后到 Issues 反馈。
+
+**填错了怎么办？**
+默认只填空白字段；已有值与资料不一致时标记冲突、不覆盖。任务完成后请逐页核对再提交。
+
+**Chrome 和 Edge 都能用吗？**
+能。两者都按开发者模式加载解压扩展，步骤见上文与 [安装教程](docs/INSTALL.md)。
 
 ## 卸载并清除本地资料
 

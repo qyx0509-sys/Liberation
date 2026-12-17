@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "解放 — 高校申请本地填表",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "本地扫描高校申请栏目，按统一 Resume JSON 填表并安全匹配本机材料",
   "background": {
     "service_worker": "background.js"
