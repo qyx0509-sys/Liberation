@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Unit + matrix suites are pure Node and run in CI.
+      # The e2e suites drive a real browser/DOM harness, so they stay
+      # local-only for now: run `npm test` before submitting changes.
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Matrix tests
+        run: npm run test:matrix
