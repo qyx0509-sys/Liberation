@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/github/license/qyx0509-sys/Liberation)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/qyx0509-sys/Liberation)](https://github.com/qyx0509-sys/Liberation/releases)
+[![CI](https://github.com/qyx0509-sys/Liberation/actions/workflows/ci.yml/badge.svg)](https://github.com/qyx0509-sys/Liberation/actions/workflows/ci.yml)
 [![GitHub Stars](https://img.shields.io/github/stars/qyx0509-sys/Liberation?style=social)](https://github.com/qyx0509-sys/Liberation/stargazers)
 
 [中文说明](README.md) · English
@@ -129,6 +130,10 @@ Please use [GitHub Issues](https://github.com/qyx0509-sys/Liberation/issues).
 When reporting a form that fills incorrectly, attach a redacted diagnosis JSON
 (popup → Advanced → Download diagnosis JSON) and remove any personal data
 first.
+
+## Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for development and testing, and [SECURITY.md](SECURITY.md) for security reports.
 
 ## Acknowledgements & license
 

@@ -4,6 +4,7 @@
 
 [![License: MIT](https://img.shields.io/github/license/qyx0509-sys/Liberation)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/qyx0509-sys/Liberation)](https://github.com/qyx0509-sys/Liberation/releases)
+[![CI](https://github.com/qyx0509-sys/Liberation/actions/workflows/ci.yml/badge.svg)](https://github.com/qyx0509-sys/Liberation/actions/workflows/ci.yml)
 [![GitHub Stars](https://img.shields.io/github/stars/qyx0509-sys/Liberation?style=social)](https://github.com/qyx0509-sys/Liberation/stargazers)
 
 **Liberation** is a local-first Chrome/Edge extension that semi-automatically fills
@@ -275,6 +276,10 @@ Windows PowerShell 若阻止 `npm.ps1`，请使用上面的 `npm.cmd`。构建�
 4. 找到“解放”，点击“移除/删除”并确认。
 
 移除扩展会清除该扩展域下的 `chrome.storage.local`、`chrome.storage.session` 和 IndexedDB，包括 Resume 数据、任务状态、设置、材料元数据和 Blob。你主动下载的 JSON、诊断文件以及电脑原始材料不受扩展控制，需要自行删除。
+
+## 参与贡献
+
+欢迎提 Issue 和 PR，开发与测试方式见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全问题见 [SECURITY.md](SECURITY.md)。
 
 ## 许可与来源
 

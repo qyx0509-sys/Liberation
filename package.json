@@ -1,6 +1,6 @@
 {
   "name": "jiefang-local-form-filler",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "private": true,
   "license": "MIT",
   "description": "Liberation 解放：local-first semi-automatic form filler for university & job applications / 本地多栏目申请填表与材料匹配扩展",

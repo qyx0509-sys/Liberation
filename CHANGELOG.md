@@ -2,6 +2,18 @@
 
 本项目基于 [JobFill](https://github.com/zhuanglaihong/JobFill) 二次开发，保留原作者信息与 MIT 许可证。
 
+## [3.1.1] - 2026-12-19（仓库维护）
+
+### Added
+- GitHub Actions CI：push / PR 时在 Node 22 上自动运行单元与矩阵测试（e2e 需真实浏览器环境，仍在本地运行）。
+- Issue 模板（bug / 功能建议，中英双语并提醒脱敏）、`CONTRIBUTING.md` 与 `SECURITY.md`；README（中/英）新增 CI 徽章与贡献入口。
+
+### Changed
+- 根目录历史开发报告（`JOBFILL_*`、`PHASE3_5_*` 共 17 个文件）归档到 `docs/archive/`，根目录只保留项目入口文件。
+
+### Notes
+- 维护版，无功能代码变更；本地优先、永不自动提交的安全边界不变。
+
 ## [3.1.0] - 2026-12-18（国际化第一阶段）
 
 ### Added
@@ -12,7 +24,7 @@
 ### Notes
 - 不改变现有中文保研填表行为；本地优先、永不自动提交的安全边界不变。动态状态文案（popup/options 脚本内字符串）与悬浮面板的英文覆盖留待下一阶段。
 
-## [3.0.4] - Unreleased（维护版草稿，待发布确认）
+## [3.0.4] - 2026-12-18（维护版）
 
 ### Changed
 - README：顶部新增英文简介与 License/Release/Stars 徽章，方便新用户快速了解项目定位（本地优先、隐私、永不自动提交）。
@@ -24,7 +36,7 @@
 
 ### Notes
 - 本版本为文档维护版，无功能代码变更，无新依赖。
-- manifest.json 与 package.json 版本同步为 3.0.4（发布时一并修改；当前均为 3.0.3）。
+- manifest.json 与 package.json 版本同步为 3.0.4。
 
 ## [3.0.3] - 2026-09-11
 
